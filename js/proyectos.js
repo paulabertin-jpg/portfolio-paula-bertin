@@ -1,8 +1,3 @@
-/* ==========================================================
-   PROYECTOS.JS — abre y cierra las filas del índice y maneja
-   los carruseles de fotos.
-   ========================================================== */
-
 const filas = document.querySelectorAll('.proy-fila');
 
 function abrir(fila, abierta) {
@@ -15,7 +10,6 @@ function abrir(fila, abierta) {
 filas.forEach((fila) => {
     fila.addEventListener('click', () => {
         const estabaAbierta = fila.getAttribute('aria-expanded') === 'true';
-        // solo un proyecto abierto a la vez
         filas.forEach((otra) => abrir(otra, false));
         if (!estabaAbierta) {
             abrir(fila, true);
@@ -24,8 +18,6 @@ filas.forEach((fila) => {
     });
 });
 
-// Arranca abierto el proyecto que viene en el link (#bqc, #multus…)
-// o, si no hay ninguno, el primero
 const elegido = location.hash ? document.querySelector(location.hash + ' .proy-fila') : null;
 if (elegido) {
     abrir(elegido, true);
@@ -33,7 +25,6 @@ if (elegido) {
     abrir(filas[0], true);
 }
 
-// ---------- Carruseles ----------
 document.querySelectorAll('.carrusel').forEach((carrusel) => {
     const pista = carrusel.querySelector('.carrusel-pista');
     const slides = carrusel.querySelectorAll('.carrusel-slide');
@@ -43,7 +34,6 @@ document.querySelectorAll('.carrusel').forEach((carrusel) => {
     const epigrafe = carrusel.querySelector('.carrusel-epigrafe');
 
     function actual() {
-        // si el panel está cerrado, el carrusel mide 0: estamos en la primera
         if (!pista.clientWidth) return 0;
         const i = Math.round(pista.scrollLeft / pista.clientWidth);
         return Math.min(Math.max(i, 0), slides.length - 1);
@@ -66,7 +56,6 @@ document.querySelectorAll('.carrusel').forEach((carrusel) => {
     sig.addEventListener('click', () => ir(actual() + 1));
     pista.addEventListener('scroll', () => requestAnimationFrame(actualizar));
 
-    // flechas del teclado cuando el carrusel tiene el foco
     carrusel.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') ir(actual() + 1);
         if (e.key === 'ArrowLeft') ir(actual() - 1);

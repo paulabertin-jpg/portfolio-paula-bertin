@@ -1,8 +1,3 @@
-/* ==========================================================
-   CONTACTO.CSS — formulario editorial (contacto.html)
-   La confirmación usa solo el sistema editorial de general.css
-   ========================================================== */
-
 .form-contacto {
     display: flex;
     flex-direction: column;
@@ -29,7 +24,6 @@
     text-transform: uppercase;
 }
 
-/* Campos con solo una línea abajo, como un formulario impreso */
 .form-campo input,
 .form-campo textarea {
     font-family: inherit;
@@ -62,7 +56,6 @@
     align-self: flex-start;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 600px) {
     .form-fila {
         grid-template-columns: 1fr;

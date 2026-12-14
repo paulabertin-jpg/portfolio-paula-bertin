@@ -1,7 +1,3 @@
-/* ==========================================================
-   SERVICIOS.CSS — cada servicio es una fila editorial numerada
-   ========================================================== */
-
 .servicio h3 {
     font-size: clamp(1.5rem, 2.4vw, 2.1rem);
     font-weight: 500;

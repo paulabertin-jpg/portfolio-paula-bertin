@@ -1,9 +1,3 @@
-/* ==========================================================
-   PROYECTOS.CSS — índice de proyectos en forma de tabla.
-   Cada fila se despliega con un carrusel de fotos y la
-   descripción del proyecto.
-   ========================================================== */
-
 #proyectos .ed-titulo sup {
     font-size: 0.75rem;
     font-weight: 400;
@@ -14,12 +8,10 @@
     margin-left: 0.3rem;
 }
 
-/* Al abrir una fila, que no quede tapada por el menú fijo */
 .proy {
     scroll-margin-top: 90px;
 }
 
-/* ---------- Columnas de la tabla ---------- */
 .proy-encabezado,
 .proy-fila {
     display: grid;
@@ -73,28 +65,24 @@
     line-height: 1;
 }
 
-/* Fila abierta */
 .proy-fila[aria-expanded="true"] {
     border-bottom-color: #111;
 }
 
-/* ---------- Panel desplegado ---------- */
 .proy-panel {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
     gap: 2.5rem;
     padding: 1.8rem 0 3rem;
     border-bottom: 1px solid #111;
-    animation: aparecer 0.6s ease-out both;
 }
 
 .proy-panel[hidden] {
     display: none;
 }
 
-/* ---------- Carrusel ---------- */
 .carrusel {
-    min-width: 0;   /* evita que el carrusel ensanche la grilla */
+    min-width: 0;
 }
 
 .carrusel-pista {
@@ -123,7 +111,7 @@
 }
 
 .carrusel-slide figcaption {
-    display: none;   /* el epígrafe se muestra en la barra de controles */
+    display: none;
 }
 
 .carrusel-controles {
@@ -164,12 +152,10 @@
     text-align: center;
 }
 
-/* Si el proyecto tiene una sola imagen, no hacen falta flechas */
 .carrusel[data-total="1"] .carrusel-controles button {
     visibility: hidden;
 }
 
-/* ---------- Descripción ---------- */
 .proy-desc h3 {
     font-size: clamp(1.6rem, 2.6vw, 2.3rem);
     font-weight: 500;
@@ -191,7 +177,6 @@
     margin-bottom: 0.9rem;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
     .proy-encabezado,
     .proy-fila {
