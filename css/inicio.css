@@ -31,8 +31,7 @@
     line-height: 1.35;
     letter-spacing: 0.02rem;
     text-transform: uppercase;
-    color: #ffffff;
-    mix-blend-mode: difference;
+    color: #111;
 }
 
 .portada-cabecera ul {
@@ -40,7 +39,7 @@
 }
 
 .portada-cabecera a {
-    color: #ffffff;
+    color: #111;
     text-decoration: none;
 }
 
@@ -77,26 +76,20 @@
 }
 
 .portada-titulo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1;
+    margin-top: 1.5rem;
     text-align: center;
-    font-size: clamp(6rem, 17vw, 17rem);
+    font-size: clamp(5rem, 13vw, 13rem);
     font-weight: 800;
     line-height: 0.78;
     letter-spacing: -0.055em;
     text-transform: uppercase;
     color: #111;
-    margin-top: -0.06em;
-    pointer-events: none;
 }
 
 .portada-pista {
     position: relative;
     z-index: 2;
-    margin-top: calc(clamp(6rem, 17vw, 17rem) * 0.72);
+    margin-top: 1.2rem;
     text-align: center;
     font-size: 0.85rem;
     font-weight: 700;
@@ -108,7 +101,7 @@
     flex: 1;
     display: flex;
     align-items: flex-start;
-    margin-top: 3.5rem;
+    margin-top: 2rem;
 }
 
 .carril-pista {
