@@ -1,37 +1,43 @@
 /* ==========================================================
-   INICIO.JS — las imágenes de la portada siguen al mouse
-   Cada imagen tiene una "profundidad": las más profundas se
-   mueven más, y eso genera el efecto de capas.
+   INICIO.JS — al hacer scroll hacia abajo, la fila de
+   proyectos se desplaza hacia la izquierda.
+   La sección se alarga lo justo para que la fila llegue
+   hasta el final, y mientras tanto queda fija en pantalla.
    ========================================================== */
 
-const flotantes = document.querySelectorAll('.flotante');
-const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const portada = document.querySelector('.portada');
+const pista = document.querySelector('.carril-pista');
+const escritorio = window.matchMedia('(min-width: 769px)');
 
-let objetivoX = 0, objetivoY = 0;   // hacia dónde va el mouse
-let actualX = 0, actualY = 0;       // posición suavizada
+let recorrido = 0;   // cuántos px tiene que moverse la fila
 
-if (!quieto && flotantes.length) {
-    window.addEventListener('mousemove', (e) => {
-        // posición del mouse respecto del centro de la pantalla (-0.5 a 0.5)
-        objetivoX = e.clientX / window.innerWidth - 0.5;
-        objetivoY = e.clientY / window.innerHeight - 0.5;
-    });
-
-    function animar() {
-        // se acerca de a poco al objetivo para que el movimiento sea suave
-        actualX += (objetivoX - actualX) * 0.06;
-        actualY += (objetivoY - actualY) * 0.06;
-
-        flotantes.forEach((el) => {
-            const p = parseFloat(el.dataset.profundidad);
-            const x = -actualX * p * window.innerWidth;
-            const y = -actualY * p * window.innerHeight;
-            el.style.setProperty('--mx', x.toFixed(1) + 'px');
-            el.style.setProperty('--my', y.toFixed(1) + 'px');
-        });
-
-        requestAnimationFrame(animar);
+function medir() {
+    if (!escritorio.matches) {
+        // en celular la fila se desliza con el dedo
+        portada.style.height = '';
+        pista.style.transform = '';
+        return;
     }
-
-    animar();
+    recorrido = Math.max(pista.scrollWidth - window.innerWidth, 0);
+    // alto = una pantalla + lo que la fila tiene que recorrer
+    portada.style.height = (window.innerHeight + recorrido) + 'px';
+    mover();
 }
+
+function mover() {
+    if (!escritorio.matches) return;
+    // cuánto avanzamos dentro de la sección (de 0 a 1)
+    const inicio = portada.offsetTop;
+    const avance = Math.min(Math.max((window.scrollY - inicio) / recorrido, 0), 1) || 0;
+    pista.style.transform = `translateX(${-avance * recorrido}px)`;
+}
+
+if (portada && pista) {
+    window.addEventListener('scroll', () => requestAnimationFrame(mover), { passive: true });
+    window.addEventListener('resize', medir);
+    escritorio.addEventListener('change', medir);
+    // espera a que carguen las fotos para medir bien el ancho
+    window.addEventListener('load', medir);
+    medir();
+}
+

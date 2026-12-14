@@ -24,8 +24,14 @@ filas.forEach((fila) => {
     });
 });
 
-// El primer proyecto arranca abierto
-if (filas.length) abrir(filas[0], true);
+// Arranca abierto el proyecto que viene en el link (#bqc, #multus…)
+// o, si no hay ninguno, el primero
+const elegido = location.hash ? document.querySelector(location.hash + ' .proy-fila') : null;
+if (elegido) {
+    abrir(elegido, true);
+} else if (filas.length) {
+    abrir(filas[0], true);
+}
 
 // ---------- Carruseles ----------
 document.querySelectorAll('.carrusel').forEach((carrusel) => {

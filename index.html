@@ -8,59 +8,94 @@
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/inicio.css">
 </head>
-<body>
-    <header>
-        <nav class="navbar"> 
-            <h1>PB</h1>
-            <ul class="menu">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="./pag/sobremi.html">Sobre Mí</a></li>
-                <li><a href="./pag/servicios.html">Servicios</a></li>
-                <li><a href="./pag/proyectos.html">Proyectos</a></li>
-                <li><a href="./pag/contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
+<body class="pagina-inicio">
 
     <main>
-        <section id="inicio">
-            <div class="flotantes" aria-hidden="true">
-                <a class="flotante f1" href="./pag/proyectos.html" data-profundidad="0.06" tabindex="-1">
-                    <img src="img/bauhaus6.jpg" alt="">
-                    <span>Merch Bauhaus</span>
-                </a>
-                <a class="flotante f2" href="./pag/proyectos.html" data-profundidad="0.035" tabindex="-1">
-                    <img src="img/multus2.jpg" alt="">
-                    <span>Identidad Multus</span>
-                </a>
-                <a class="flotante f3" href="./pag/proyectos.html" data-profundidad="0.05" tabindex="-1">
-                    <img src="img/bqc1.jpg" alt="">
-                    <span>Rebranding BQC Group</span>
-                </a>
-                <a class="flotante f4" href="./pag/proyectos.html" data-profundidad="0.025" tabindex="-1">
-                    <img src="img/senaletica2.jpg" alt="">
-                    <span>Señalética MALBA Puertos</span>
-                </a>
-                <a class="flotante f5" href="./pag/proyectos.html" data-profundidad="0.045" tabindex="-1">
-                    <img src="img/celedonio.jpg" alt="">
-                    <span>Catálogo Celedonio</span>
-                </a>
-                <a class="flotante f6" href="./pag/proyectos.html" data-profundidad="0.03" tabindex="-1">
-                    <img src="img/multus3.jpg" alt="">
-                    <span>Tarjeta Multus</span>
-                </a>
-                <a class="flotante f7" href="./pag/proyectos.html" data-profundidad="0.055" tabindex="-1">
-                    <img src="img/bauhaus4.jpg" alt="">
-                    <span>Taza Bauhaus</span>
-                </a>
-                <a class="flotante f8" href="./pag/proyectos.html" data-profundidad="0.04" tabindex="-1">
-                    <img src="img/Turu.png" alt="">
-                    <span>Marca Turu</span>
-                </a>
-            </div>
+        <section id="inicio" class="portada">
+            <div class="portada-fija">
 
-            <div class="inicio-texto">
-                <h2 class="inicio-titulo">Graphic Designer<br>&amp; Digital Creative</h2>
+                <header class="portada-cabecera">
+                    <div class="portada-marca">
+                        <h1><a href="index.html">Paula<br>Bertin</a></h1>
+                        <p>Graphic Designer<br>&amp; Digital Creative</p>
+                    </div>
+
+                    <nav class="portada-menu" aria-label="Secciones">
+                        <ul>
+                            <li><a href="index.html" aria-current="page">Inicio</a></li>
+                            <li><a href="./pag/sobremi.html">Sobre mí</a></li>
+                            <li><a href="./pag/servicios.html">Servicios</a></li>
+                            <li><a href="./pag/proyectos.html">Proyectos</a></li>
+                            <li><a href="./pag/contacto.html">Contacto</a></li>
+                        </ul>
+                    </nav>
+
+                    <ul class="portada-redes">
+                        <li><a href="https://www.instagram.com/paubertin_/" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.tiktok.com/@paubertinn" target="_blank" rel="noopener">TikTok</a></li>
+                    </ul>
+
+                    <div class="portada-contacto">
+                        <p class="disponible">Disponible para proyectos</p>
+                        <a href="mailto:paub.studio@gmail.com">paub.studio@gmail.com</a>
+                        <a href="./pag/contacto.html">Enviar consulta</a>
+                    </div>
+                </header>
+
+                <h2 class="portada-titulo" aria-label="Trabajos">Work</h2>
+
+                <p class="portada-pista">Deslizá para explorar</p>
+
+                <div class="carril">
+                    <ul class="carril-pista">
+                        <li class="tarjeta c1">
+                            <a href="./pag/proyectos.html#bqc">
+                                <span class="tarjeta-foto"><img src="img/bqc1.jpg" alt="BQC Group, Branding"></span>
+                                <span class="tarjeta-nombre">BQC Group</span>
+                            </a>
+                        </li>
+                        <li class="tarjeta c2">
+                            <a href="./pag/proyectos.html#bauhaus">
+                                <span class="tarjeta-foto"><img src="img/bauhaus6.jpg" alt="Bauhaus Merch, Merch y packaging"></span>
+                                <span class="tarjeta-nombre">Bauhaus Merch</span>
+                            </a>
+                        </li>
+                        <li class="tarjeta c3">
+                            <a href="./pag/proyectos.html#multus">
+                                <span class="tarjeta-foto"><img src="img/multus2.jpg" alt="Multus, Identidad visual"></span>
+                                <span class="tarjeta-nombre">Multus</span>
+                            </a>
+                        </li>
+                        <li class="tarjeta c4">
+                            <a href="./pag/proyectos.html#malba">
+                                <span class="tarjeta-foto"><img src="img/senaletica2.jpg" alt="MALBA Puertos, Señalética"></span>
+                                <span class="tarjeta-nombre">MALBA Puertos</span>
+                            </a>
+                        </li>
+                        <li class="tarjeta c5">
+                            <a href="./pag/proyectos.html#celedonio">
+                                <span class="tarjeta-foto"><img src="img/celedonio1.jpg" alt="Celedonio, Diseño editorial"></span>
+                                <span class="tarjeta-nombre">Celedonio</span>
+                            </a>
+                        </li>
+                        <li class="tarjeta c6">
+                            <a href="./pag/proyectos.html#redes">
+                                <span class="tarjeta-foto"><img src="img/%20carrrousel.webp" alt="Contenido para redes, Social media"></span>
+                                <span class="tarjeta-nombre">Contenido para redes</span>
+                            </a>
+                        </li>
+                        <li class="tarjeta c7">
+                            <a href="./pag/proyectos.html#turu">
+                                <span class="tarjeta-foto"><img src="img/Turu.png" alt="Turu, Branding"></span>
+                                <span class="tarjeta-nombre">Turu</span>
+                            </a>
+                        </li>
+                        <li class="tarjeta tarjeta-final">
+                            <a href="./pag/proyectos.html">Ver todos<br>los proyectos <span aria-hidden="true">→</span></a>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
         </section>
     </main>
